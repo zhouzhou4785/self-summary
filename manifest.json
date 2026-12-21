@@ -4,9 +4,9 @@
     "requires": [],
     "optional": [],
     "js": "database.js",
-    "css": "",
+    "css": "database.css",
     "author": "zhouzhou4785",
-    "version": "3.6.5",
+    "version": "3.7.0",
     "homePage": "https://github.com/zhouzhou4785/self-summary",
     "auto_update": true
 }
