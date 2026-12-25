@@ -6,7 +6,7 @@
     "js": "database.js",
     "css": "database.css",
     "author": "zhouzhou4785",
-    "version": "3.7.0",
+    "version": "3.7.1",
     "homePage": "https://github.com/zhouzhou4785/self-summary",
     "auto_update": true
 }
