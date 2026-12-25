@@ -1,4 +1,4 @@
-// 自用总结 · SillyTavern 扩展。原脚本署名：Cline (AI Assisted)。
+// 原脚本署名：Cline (AI Assisted)。
 (function () {
     'use strict';
 
@@ -85,7 +85,7 @@
     function context() {
         const host = window.SillyTavern;
         try { return host?.getContext?.() || host || {}; }
-        catch { return {}; } // 酒馆启动时上下文可能尚未就绪。
+        catch { return {}; }
     }
     const helper = () => window.TavernHelper;
     let worldbookOptions = [];
@@ -108,7 +108,7 @@
         const c = context();
         const owner = typeof c.saveChat === 'function' ? c : window;
         if (typeof owner.saveChat !== 'function') throw new Error('宿主没有提供聊天保存接口，本次未保存。');
-        if (await owner.saveChat() === false) throw new Error('酒馆未能保存聊天，请重试。');
+        if (await owner.saveChat() === false) throw new Error('聊天保存失败，请重试。');
     }
     function removeEditorNotices() {
         document.getElementById(NOTICE_ID)?.remove();
@@ -226,7 +226,7 @@
         if (!db) return;
         try { db.transaction(CONFIG_IDB_STORE, 'readwrite').objectStore(CONFIG_IDB_STORE).put(value, key); } catch (_) { }
     }
-    // 优先沿用酒馆已有的配置。旧浏览器存储只在设置缺失时读取。
+    // 仅在设置缺失时读取旧浏览器存储。
     function initSettings() {
         const c = context();
         const raw = window.SillyTavern;
@@ -248,7 +248,7 @@
         if (settingsNamespace) {
             settingsNamespace[key] = serialized;
             if (typeof settingsSave === 'function') {
-                try { settingsSave(); return; } catch { /* 酒馆设置未就绪，使用本地存储。 */ }
+                try { settingsSave(); return; } catch { /* 设置未就绪，使用本地存储。 */ }
             }
         }
         await idbSet(key, serialized);
@@ -2171,7 +2171,7 @@
         const menu = document.querySelector('#extensionsMenu');
         if (!menu) return false;
 
-        // 使用酒馆扩展菜单的原生容器，让移动端抽屉正确处理点按。
+        // 原生菜单容器用于处理移动端抽屉点按。
         const container = document.createElement('div');
         container.id = `${MENU_ID}-container`;
         container.className = 'extension_container interactable';
